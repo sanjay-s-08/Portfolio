@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
 import { FEATURED_PROJECT } from '../data/portfolio';
 
@@ -11,6 +12,7 @@ type ModalTab = 'overview' | 'workflow' | 'architecture';
 
 export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
   const [activeTab, setActiveTab] = useState<ModalTab>('overview');
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -29,66 +31,88 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="project-modal-title"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm sm:p-6"
-    >
-      <div className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-white/15 bg-[#11141b]">
-        {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-white/10 px-6 py-5 sm:px-8">
-          <div>
-            <p className="font-mono text-xs text-emerald-400">
-              {FEATURED_PROJECT.context} · {FEATURED_PROJECT.status}
-            </p>
-            <h2
-              id="project-modal-title"
-              className="mt-1 font-display text-2xl font-bold text-zinc-50"
-            >
-              {FEATURED_PROJECT.title} — {FEATURED_PROJECT.subtitle}
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close case study modal"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-white/10 text-zinc-300 transition-colors hover:border-white/30 hover:text-white cursor-pointer"
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-modal-title"
+          initial={shouldReduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={shouldReduceMotion ? undefined : { opacity: 0 }}
+          transition={{ duration: 0.16 }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose();
+          }}
+          className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm sm:p-6"
+        >
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.98, y: 6 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-white/15 bg-[#11141b]"
           >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
+            {/* Header */}
+            <div className="flex items-start justify-between gap-4 border-b border-white/10 px-6 py-5 sm:px-8">
+              <div>
+                <p className="font-mono text-xs text-emerald-400">
+                  {FEATURED_PROJECT.context} · {FEATURED_PROJECT.status}
+                </p>
+                <h2
+                  id="project-modal-title"
+                  className="mt-1 font-display text-2xl font-bold text-zinc-50"
+                >
+                  {FEATURED_PROJECT.title} — {FEATURED_PROJECT.subtitle}
+                </h2>
+              </div>
 
-        {/* Sub-navigation Tabs */}
-        <div className="flex items-center gap-2 border-b border-white/10 bg-[#0d1016] px-6 py-2.5 sm:px-8">
-          {(
-            [
-              { id: 'overview', label: 'Problem & Solution' },
-              { id: 'workflow', label: 'Procurement Workflow' },
-              { id: 'architecture', label: 'Technical Architecture' },
-            ] as const
-          ).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                activeTab === tab.id
-                  ? 'bg-emerald-500 text-zinc-950'
-                  : 'text-zinc-400 hover:text-zinc-100'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close case study modal"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-white/10 text-zinc-300 transition-colors hover:border-white/30 hover:text-white cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {/* Sub-navigation Tabs */}
+            <div className="flex items-center gap-2 border-b border-white/10 bg-[#0d1016] px-6 py-2.5 sm:px-8">
+              {(
+                [
+                  { id: 'overview', label: 'Problem & Solution' },
+                  { id: 'workflow', label: 'Procurement Workflow' },
+                  { id: 'architecture', label: 'Technical Architecture' },
+                ] as const
+              ).map((tab) => {
+                const isSelected = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`relative min-h-[36px] rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      isSelected ? 'text-zinc-950' : 'text-zinc-400 hover:text-zinc-100'
+                    }`}
+                  >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="modalTabIndicator"
+                        transition={
+                          shouldReduceMotion
+                            ? { duration: 0 }
+                            : { type: 'spring', stiffness: 380, damping: 32 }
+                        }
+                        className="absolute inset-0 rounded-md bg-emerald-500"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
 
         {/* Scrollable Body */}
         <div className="overflow-y-auto px-6 py-6 sm:px-8">
@@ -193,7 +217,9 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
             Close
           </button>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

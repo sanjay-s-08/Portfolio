@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import AboutSection from './components/AboutSection';
+import AmbientBackdrop from './components/AmbientBackdrop';
 import ContactSection from './components/ContactSection';
 import CredentialsSection from './components/CredentialsSection';
 import Footer from './components/Footer';
@@ -15,31 +17,34 @@ export default function App() {
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#090b0e] text-[#f4f4f5]">
-      <Navbar onOpenResume={() => setResumeModalOpen(true)} />
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen text-[#f4f4f5]">
+        <AmbientBackdrop />
+        <Navbar onOpenResume={() => setResumeModalOpen(true)} />
 
-      <main>
-        <Hero
-          onOpenResume={() => setResumeModalOpen(true)}
-          onOpenProjectModal={() => setProjectModalOpen(true)}
+        <main>
+          <Hero
+            onOpenResume={() => setResumeModalOpen(true)}
+            onOpenProjectModal={() => setProjectModalOpen(true)}
+          />
+          <AboutSection />
+          <SkillsSection />
+          <ProjectsSection onOpenModal={() => setProjectModalOpen(true)} />
+          <CredentialsSection />
+          <ContactSection />
+        </main>
+
+        <Footer />
+
+        <ProjectModal
+          isOpen={projectModalOpen}
+          onClose={() => setProjectModalOpen(false)}
         />
-        <AboutSection />
-        <SkillsSection />
-        <ProjectsSection onOpenModal={() => setProjectModalOpen(true)} />
-        <CredentialsSection />
-        <ContactSection />
-      </main>
-
-      <Footer />
-
-      <ProjectModal
-        isOpen={projectModalOpen}
-        onClose={() => setProjectModalOpen(false)}
-      />
-      <ResumeModal
-        isOpen={resumeModalOpen}
-        onClose={() => setResumeModalOpen(false)}
-      />
-    </div>
+        <ResumeModal
+          isOpen={resumeModalOpen}
+          onClose={() => setResumeModalOpen(false)}
+        />
+      </div>
+    </MotionConfig>
   );
 }
