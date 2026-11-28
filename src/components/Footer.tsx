@@ -2,11 +2,11 @@ import { PROFILE } from '../data/portfolio';
 
 export default function Footer() {
   return (
-    <footer className="no-print border-t border-white/10 bg-[#090b0e] py-8">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 text-xs text-zinc-400 sm:flex-row sm:items-center lg:px-8">
+    <footer className="no-print border-t border-white/12 bg-[#031823]/92 py-8 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 text-xs text-[#dce968] sm:flex-row sm:items-center lg:px-8">
         <p>
           © 2026 {PROFILE.name}
-          <span aria-hidden="true" className="mx-2 text-zinc-700">
+          <span aria-hidden="true" className="mx-2 text-[#eaff35]/35">
             ·
           </span>
           {PROFILE.location}
@@ -17,7 +17,7 @@ export default function Footer() {
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-zinc-100"
+            className="transition-colors hover:text-[#eaff35]"
           >
             GitHub
           </a>
@@ -25,17 +25,20 @@ export default function Footer() {
             href={PROFILE.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-zinc-100"
+            className="transition-colors hover:text-[#eaff35]"
           >
             LinkedIn
           </a>
           <a
             href={`mailto:${PROFILE.email}`}
-            className="transition-colors hover:text-zinc-100"
+            className="transition-colors hover:text-[#eaff35]"
           >
             Email
           </a>
-          <a href="#home" className="text-emerald-400 transition-colors hover:text-emerald-300">
+          <a
+            href="#home"
+            className="text-[#eaff35] transition-all hover:text-[#f7ff9e] hover:drop-shadow-[0_0_8px_rgba(234,255,53,0.4)]"
+          >
             Back to top
           </a>
         </div>

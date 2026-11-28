@@ -75,31 +75,31 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="no-print bg-[#090b0e]/65 py-20 backdrop-blur-[2px] lg:py-24"
+      className="no-print bg-[#041d2a]/65 py-20 backdrop-blur-[2px] lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Left Direct Channels */}
           <ScrollReveal className="flex flex-col justify-between lg:col-span-5">
             <div>
-              <p className="font-mono text-xs font-medium tracking-wider text-emerald-400">
+              <p className="font-mono text-xs font-medium tracking-wider text-[#d8eb52]">
                 05. Contact
               </p>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#eaff35] sm:text-4xl">
                 Let&apos;s connect and build something useful
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-zinc-400">
+              <p className="mt-4 text-base leading-relaxed text-[#edf977]">
                 Open to software engineering internships, hackathon collaborations, and early-career development opportunities.
               </p>
 
               <div className="mt-8">
                 <TiltSurface
                   maxTilt={5}
-                  glareOpacity={0.14}
-                  className="rounded-xl border border-white/10 bg-[#11141b]/90 p-6 transition-colors duration-200 hover:border-emerald-500/45"
+                  glareOpacity={0.18}
+                  className="rounded-xl border border-white/14 bg-[#041e2b]/92 p-6 shadow-[0_16px_40px_rgba(2,14,22,0.5)] transition-colors duration-200"
                 >
-                  <p className="text-xs font-medium text-zinc-400">Direct Email</p>
-                  <p className="mt-1.5 font-mono text-sm text-zinc-100 break-all sm:text-base">
+                  <p className="text-xs font-medium text-[#cfe04a]">Direct Email</p>
+                  <p className="mt-1.5 font-mono text-sm text-[#eaff35] break-all sm:text-base">
                     {PROFILE.email}
                   </p>
 
@@ -107,7 +107,7 @@ export default function ContactSection() {
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex min-h-[40px] items-center gap-2 rounded-md bg-emerald-500 px-4 py-2 text-xs font-semibold text-zinc-950 transition-all duration-150 hover:bg-emerald-400 active:scale-[0.98] cursor-pointer"
+                      className="inline-flex min-h-[40px] items-center gap-2 rounded-md bg-[#eaff35] px-4 py-2 text-xs font-semibold text-[#031721] shadow-[0_0_18px_rgba(234,255,53,0.28)] transition-all duration-150 hover:bg-[#f4ff7a] hover:shadow-[0_0_26px_rgba(234,255,53,0.45)] active:scale-[0.98] cursor-pointer"
                     >
                       {copiedEmail ? (
                         <>
@@ -124,7 +124,7 @@ export default function ContactSection() {
 
                     <a
                       href={`mailto:${PROFILE.email}`}
-                      className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-white/15 bg-[#090b0e] px-4 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-emerald-400 hover:text-emerald-300"
+                      className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-[#eaff35]/40 bg-[#031721] px-4 py-2 text-xs font-medium text-[#eaff35] transition-all hover:border-[#eaff35] hover:text-[#f7ff9e] hover:shadow-[0_0_16px_rgba(234,255,53,0.2)]"
                     >
                       <Mail className="h-3.5 w-3.5" />
                       Open Mail App
@@ -134,12 +134,12 @@ export default function ContactSection() {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-white/10 pt-6 text-sm font-medium text-zinc-300">
+            <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-white/12 pt-6 text-sm font-medium text-[#e0ef5d]">
               <a
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1.5 transition-colors hover:text-emerald-400"
+                className="group inline-flex items-center gap-1.5 transition-all hover:text-[#eaff35] hover:drop-shadow-[0_0_8px_rgba(234,255,53,0.35)]"
               >
                 GitHub
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -148,7 +148,7 @@ export default function ContactSection() {
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1.5 transition-colors hover:text-emerald-400"
+                className="group inline-flex items-center gap-1.5 transition-all hover:text-[#eaff35] hover:drop-shadow-[0_0_8px_rgba(234,255,53,0.35)]"
               >
                 LinkedIn
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -158,18 +158,18 @@ export default function ContactSection() {
 
           {/* Right Inquiry Composer */}
           <ScrollReveal delay={0.08} className="lg:col-span-7">
-            <div className="rounded-xl border border-white/10 bg-[#11141b]/90 p-7 transition-colors duration-200 hover:border-white/20">
-              <h3 className="font-display text-xl font-semibold text-zinc-100">
+            <div className="rounded-xl border border-white/14 bg-[#041e2b]/92 p-7 shadow-[0_20px_50px_rgba(2,14,22,0.55),inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors duration-200 hover:border-[#eaff35]/40">
+              <h3 className="font-display text-xl font-semibold text-[#eaff35]">
                 Send an Inquiry
               </h3>
-              <p className="mt-1 text-sm text-zinc-400">
+              <p className="mt-1 text-sm text-[#dce968]">
                 Compose a structured message to launch in your mail client or copy cleanly to your clipboard.
               </p>
 
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="contact-name" className="block text-xs font-medium text-zinc-300">
+                    <label htmlFor="contact-name" className="block text-xs font-medium text-[#eaff35]">
                       Your Name
                     </label>
                     <input
@@ -179,12 +179,12 @@ export default function ContactSection() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Alex Rivera"
-                      className="mt-1.5 w-full rounded-md border border-white/15 bg-[#090b0e] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 transition-colors focus:border-emerald-400 focus:outline-none"
+                      className="mt-1.5 w-full rounded-md border border-white/15 bg-[#031721] px-3.5 py-2.5 text-sm text-[#eaff35] placeholder:text-[#b2c742] transition-all focus:border-[#eaff35] focus:shadow-[0_0_16px_rgba(234,255,53,0.18)] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contact-email" className="block text-xs font-medium text-zinc-300">
+                    <label htmlFor="contact-email" className="block text-xs font-medium text-[#eaff35]">
                       Your Email
                     </label>
                     <input
@@ -194,13 +194,13 @@ export default function ContactSection() {
                       value={senderEmail}
                       onChange={(e) => setSenderEmail(e.target.value)}
                       placeholder="alex@company.com"
-                      className="mt-1.5 w-full rounded-md border border-white/15 bg-[#090b0e] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 transition-colors focus:border-emerald-400 focus:outline-none"
+                      className="mt-1.5 w-full rounded-md border border-white/15 bg-[#031721] px-3.5 py-2.5 text-sm text-[#eaff35] placeholder:text-[#b2c742] transition-all focus:border-[#eaff35] focus:shadow-[0_0_16px_rgba(234,255,53,0.18)] focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="contact-subject" className="block text-xs font-medium text-zinc-300">
+                  <label htmlFor="contact-subject" className="block text-xs font-medium text-[#eaff35]">
                     Subject
                   </label>
                   <input
@@ -209,12 +209,12 @@ export default function ContactSection() {
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder="Internship opportunity / Project collaboration"
-                    className="mt-1.5 w-full rounded-md border border-white/15 bg-[#090b0e] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 transition-colors focus:border-emerald-400 focus:outline-none"
+                    className="mt-1.5 w-full rounded-md border border-white/15 bg-[#031721] px-3.5 py-2.5 text-sm text-[#eaff35] placeholder:text-[#b2c742] transition-all focus:border-[#eaff35] focus:shadow-[0_0_16px_rgba(234,255,53,0.18)] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="contact-message" className="block text-xs font-medium text-zinc-300">
+                  <label htmlFor="contact-message" className="block text-xs font-medium text-[#eaff35]">
                     Message
                   </label>
                   <textarea
@@ -224,18 +224,18 @@ export default function ContactSection() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share details about the role, project, or collaboration..."
-                    className="mt-1.5 w-full resize-y rounded-md border border-white/15 bg-[#090b0e] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 transition-colors focus:border-emerald-400 focus:outline-none"
+                    className="mt-1.5 w-full resize-y rounded-md border border-white/15 bg-[#031721] px-3.5 py-2.5 text-sm text-[#eaff35] placeholder:text-[#b2c742] transition-all focus:border-[#eaff35] focus:shadow-[0_0_16px_rgba(234,255,53,0.18)] focus:outline-none"
                   />
                 </div>
 
                 {formError && (
-                  <p role="alert" className="text-sm text-rose-400">
+                  <p role="alert" className="text-sm font-medium text-[#fecaca]">
                     {formError}
                   </p>
                 )}
 
                 {formNotice && (
-                  <p role="status" className="text-sm text-emerald-400">
+                  <p role="status" className="text-sm font-medium text-[#f4ff99]">
                     {formNotice}
                   </p>
                 )}
@@ -243,7 +243,7 @@ export default function ContactSection() {
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <button
                     type="submit"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-all duration-150 hover:bg-emerald-400 hover:shadow-[0_0_24px_rgba(16,185,129,0.28)] active:scale-[0.98] cursor-pointer"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#eaff35] px-5 py-2.5 text-sm font-semibold text-[#031721] shadow-[0_0_20px_rgba(234,255,53,0.28)] transition-all duration-150 hover:bg-[#f4ff7a] hover:shadow-[0_0_32px_rgba(234,255,53,0.48)] active:scale-[0.98] cursor-pointer"
                   >
                     <Send className="h-4 w-4" />
                     Draft in Email App
@@ -252,11 +252,11 @@ export default function ContactSection() {
                   <button
                     type="button"
                     onClick={handleCopyDraft}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-white/15 bg-[#090b0e] px-5 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:border-white/35 hover:text-white active:scale-[0.98] cursor-pointer"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#eaff35]/40 bg-[#031721] px-5 py-2.5 text-sm font-medium text-[#eaff35] transition-all hover:border-[#eaff35] hover:text-[#f7ff9e] hover:shadow-[0_0_18px_rgba(234,255,53,0.22)] active:scale-[0.98] cursor-pointer"
                   >
                     {copiedDraft ? (
                       <>
-                        <Check className="h-4 w-4 text-emerald-400" />
+                        <Check className="h-4 w-4 text-[#eaff35]" />
                         Draft Copied
                       </>
                     ) : (

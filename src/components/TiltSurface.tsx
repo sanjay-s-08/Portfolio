@@ -18,7 +18,7 @@ export default function TiltSurface({
   children,
   className = '',
   maxTilt = 6,
-  glareOpacity = 0.12,
+  glareOpacity = 0.16,
 }: TiltSurfaceProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
@@ -33,7 +33,13 @@ export default function TiltSurface({
   const smoothRotateX = useSpring(rotateX, springConfig);
   const smoothRotateY = useSpring(rotateY, springConfig);
 
-  const glareBackground = useMotionTemplate`radial-gradient(420px circle at ${glareX}% ${glareY}%, rgba(16, 185, 129, ${glareOpacity}), transparent 70%)`;
+  // Dual-tone specular surface spotlight (acidic yellow core + coastal cyan halo)
+  const glareBackground = useMotionTemplate`radial-gradient(380px circle at ${glareX}% ${glareY}%, rgba(234, 255, 53, ${glareOpacity}), rgba(56, 189, 248, ${
+    glareOpacity * 0.45
+  }) 45%, transparent 72%)`;
+
+  // Crisp edge rim illumination that follows pointer proximity
+  const rimBackground = useMotionTemplate`radial-gradient(280px circle at ${glareX}% ${glareY}%, rgba(234, 255, 53, 0.48), rgba(56, 189, 248, 0.2) 50%, transparent 75%)`;
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (shouldReduceMotion || event.pointerType === 'touch') return;
@@ -84,17 +90,34 @@ export default function TiltSurface({
         }
         whileHover={shouldReduceMotion ? undefined : { y: -3 }}
         transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        className={`relative h-full will-change-transform ${className}`}
+        className={`relative h-full shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] will-change-transform ${className}`}
       >
         {!shouldReduceMotion && (
-          <motion.div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-200"
-            style={{
-              background: glareBackground,
-              opacity: isHovered ? 1 : 0,
-            }}
-          />
+          <>
+            {/* Interactive border rim light */}
+            <motion.div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-px rounded-[inherit] p-px transition-opacity duration-200"
+              style={{
+                background: rimBackground,
+                opacity: isHovered ? 1 : 0,
+                WebkitMask:
+                  'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+                WebkitMaskComposite: 'xor',
+                maskComposite: 'exclude',
+              }}
+            />
+
+            {/* Specular surface spotlight */}
+            <motion.div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-200"
+              style={{
+                background: glareBackground,
+                opacity: isHovered ? 1 : 0,
+              }}
+            />
+          </>
         )}
         <div className="relative z-10 h-full">{children}</div>
       </motion.div>

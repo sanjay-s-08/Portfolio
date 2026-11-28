@@ -18,7 +18,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen text-[#f4f4f5]">
+      <div className="relative min-h-screen text-[#eaff35]">
         <AmbientBackdrop />
         <Navbar onOpenResume={() => setResumeModalOpen(true)} />
 
